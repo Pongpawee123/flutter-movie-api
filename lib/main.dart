@@ -34,7 +34,7 @@ class _MoviePageState extends State<MoviePage> {
   @override
   void initState() {
     super.initState();
-    movies = service.fetchMovies('batman'); // ค่าเริ่มต้น
+    movies = service.fetchMovies('batman'); // default
   }
 
   void search(String keyword) {
@@ -85,7 +85,7 @@ class _MoviePageState extends State<MoviePage> {
       ),
       body: Column(
         children: [
-          // 🔍 Search
+          // Search
           Padding(
             padding: const EdgeInsets.all(12),
             child: TextField(
@@ -102,7 +102,7 @@ class _MoviePageState extends State<MoviePage> {
             ),
           ),
 
-          // 🔘 Category buttons
+          // Category buttons
           SingleChildScrollView(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -116,7 +116,7 @@ class _MoviePageState extends State<MoviePage> {
             ),
           ),
 
-          // 🎬 Movie list
+          // Movie list
           Expanded(
             child: FutureBuilder<List<Movie>>(
               future: movies,
